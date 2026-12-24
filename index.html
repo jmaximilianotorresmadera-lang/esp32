@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grabador ESP32 WiFi Tester</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/esp-web-tools@10/dist/web/install-button.js"></script>
+<style>
+  body { font-family: sans-serif; background:#101014; color:#eee; margin:0; padding:24px; max-width:720px; margin:0 auto; }
+  h1 { font-size: 22px; }
+  .card { background:#1d1d24; border-radius:12px; padding:18px; margin:16px 0; border:1px solid #2a2a33; }
+  .warn { background:#332300; border:1px solid #ffb84c; color:#ffd28a; padding:12px; border-radius:10px; font-size:14px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .tag { font-size:12px; background:#2a2a33; padding:2px 8px; border-radius:999px; color:#9aa; }
+  esp-web-install-button { --esp-tools-button-color: #5b7cff; }
+  a { color:#8ab4ff; }
+  footer { font-size:12px; color:#777; margin-top:24px; }
+  code { background:#2a2a33; padding:2px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+  <h1>Grabador ESP32 WiFi Tester</h1>
+  <p class="warn">
+    Esto es para probar <b>tu propia red Wi-Fi</b>. Enviar paquetes de desautenticacion
+    contra redes ajenas es ilegal en la mayoria de paises. Codigo propio, inspirado en
+    herramientas conocidas de auditoria Wi-Fi (tipo "deauther"), GPL-3.0 no aplica aqui
+    porque no se copio codigo de terceros.
+  </p>
+
+  <p>
+    Conecta tu ESP32 por USB, abre esta pagina en <b>Google Chrome o Microsoft Edge</b>
+    (Firefox no sirve para esto) y pulsa el boton del firmware que quieras grabar.
+  </p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <b>Sin pantalla</b><br>
+        <span class="tag">ESP32 generico</span>
+        <p style="font-size:13px;color:#aaa">Para cualquier placa ESP32 normal, sin pantalla.
+        Se controla todo desde el navegador del celular (red "ESP32-WiFiTester").</p>
+      </div>
+      <esp-web-install-button manifest="manifest-sin-pantalla.json">
+        <button slot="activate">Grabar firmware sin pantalla</button>
+        <span slot="unsupported">Tu navegador no soporta esto. Usa Chrome o Edge.</span>
+        <span slot="not-allowed">Abre esta pagina por http:// o https:// (no como archivo).</span>
+      </esp-web-install-button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <b>Con pantalla (OLED 0.96" I2C)</b><br>
+        <span class="tag">ESP32 + SSD1306</span>
+        <p style="font-size:13px;color:#aaa">Para las placas ESP32 que ya traen la pantallita
+        integrada. Muestra el estado en la pantalla y tambien se controla por el navegador.
+        Si tu placa usa otros pines de pantalla, avisa para ajustarlo.</p>
+      </div>
+      <esp-web-install-button manifest="manifest-con-pantalla.json">
+        <button slot="activate">Grabar firmware con pantalla</button>
+        <span slot="unsupported">Tu navegador no soporta esto. Usa Chrome o Edge.</span>
+        <span slot="not-allowed">Abre esta pagina por http:// o https:// (no como archivo).</span>
+      </esp-web-install-button>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>Despues de grabar</b>
+    <ol>
+      <li>Busca la red Wi-Fi <code>ESP32-WiFiTester</code> (contrasena <code>wolfik123</code>).</li>
+      <li>Entra a <code>http://192.168.4.1</code> en el navegador.</li>
+      <li>Pulsa "Buscar redes cercanas", elige tu red y dale "Elegir" para probarla.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Hecho con <a href="https://esphome.github.io/esp-web-tools/" target="_blank">ESP Web Tools</a>
+    (proyecto de Espressif/ESPHome, de codigo abierto) para grabar por USB directo desde el navegador.
+    Firmware propio de Wolfik.
+  </footer>
+</body>
+</html>

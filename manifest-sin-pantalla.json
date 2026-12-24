@@ -1,0 +1,15 @@
+{
+  "name": "ESP32 WiFi Tester (sin pantalla)",
+  "version": "1.0",
+  "home_assistant_domain": "",
+  "funding_url": "",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware_sin_pantalla.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
